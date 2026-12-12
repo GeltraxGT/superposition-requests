@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""superpose — CLI for Superposition Requests (slice B).
+
+    superpose demo             in-process collapse example, explained
+    superpose bench            benchmark vs sequential fallback (writes
+                               bench/results.json, prints the table)
+    superpose serve [--host H] [--port P]
+                               start the slice-A HTTP server
+
+Exit codes: 0 success, 2 usage error, 1 runtime error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib
+import json
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+USAGE = "usage: superpose {demo|bench|serve} [--host HOST] [--port PORT]"
+
+
+def _collapse_fn():
+    """Real slice-A engine if importable, else the bench simulator."""
+    from bench.benchmark import _probe_engine, simulate_collapse
+
+    engine = _probe_engine()
+    if engine is not None:
+        return engine, "real engine (superposition.collapse)"
+    return simulate_collapse, "contract-faithful simulator (bench/benchmark.py)"
+
+
+def cmd_demo() -> int:
+    from superposition.client import Branch, Request
+
+    request = Request(
+        request_id="demo-1",
+        policy="priority",
+        budget=20.0,
+        branches=[
+            Branch("first", "reserve_seat", {"class": "first"}, priority=1,
+                   amplitude=0.9, quality=1.0, cost=3.0,
+                   requires={"seats.first": {">=": 1}}),
+            Branch("business", "reserve_seat", {"class": "business"}, priority=2,
+                   amplitude=0.75, quality=0.8, cost=2.0,
+                   requires={"seats.business": {">=": 1}}),
+            Branch("economy", "reserve_seat", {"class": "economy"}, priority=3,
+                   amplitude=0.6, quality=0.55, cost=1.0,
+                   requires={"seats.economy": {">=": 1}}),
+        ],
+    )
+    state = {"seats": {"first": 0, "business": 2, "economy": 14}}
+
+    collapse_fn, engine_name = _collapse_fn()
+    result = collapse_fn(request.to_dict(), state)
+
+    print("Superposition Requests — demo")
+    print(f"collapse engine: {engine_name}")
+    print()
+    print("One request, three intents in superposition:")
+    for branch in request.branches:
+        print(f"  priority {branch.priority}: {branch.branch_id} "
+              f"({branch.operation} {branch.params}, "
+              f"requires {branch.requires})")
+    print(f"server state: {json.dumps(state)}")
+    print()
+    print(f"status: {result['status']}   "
+          f"collapsed: {result['collapsed_branch_id']}   "
+          f"result: {json.dumps(result['result'])}")
+    print("explanation, branch by branch:")
+    for entry in result["explanation"]:
+        print(f"  {entry['branch_id']:>9}: {entry['verdict']:<24} "
+              f"{entry['reason']}  (eval_cost {entry['eval_cost']})")
+    work = result["work"]
+    print(f"work: spent {work['spent']}, wasted {work['wasted']}, "
+          f"evaluated {work['evaluated']}, pruned {work['pruned']}")
+    print()
+    print("A sequential client would have needed 2 round trips here "
+          "(first sold out, then business).")
+    print("The superposition request needed 1: the fallback chain "
+          "collapsed server-side.")
+    return 0
+
+
+def cmd_bench() -> int:
+    from bench.benchmark import main as bench_main
+
+    return bench_main()
+
+
+def cmd_serve(host: str, port: int) -> int:
+    try:
+        server_module = importlib.import_module("superposition.server")
+    except ImportError:
+        print(
+            "error: superposition.server (slice A) is not available on this "
+            "branch yet, so there is no server to start. "
+            "Run 'superpose demo' for an in-process collapse, or merge "
+            "slice A first.",
+            file=sys.stderr,
+        )
+        return 1
+
+    # Slice A owns the server API; adapt to its likely entry points.
+    for name in ("serve", "run_server", "start_server", "main"):
+        fn = getattr(server_module, name, None)
+        if callable(fn):
+            try:
+                fn(host, port)
+            except TypeError:
+                try:
+                    fn(port=port)
+                except TypeError:
+                    fn()
+            return 0
+    for name in ("CollapseServer", "SuperpositionServer", "Server"):
+        cls = getattr(server_module, name, None)
+        if cls is None:
+            continue
+        try:
+            server = cls(host, port)
+        except TypeError:
+            server = cls(port=port)
+        start = getattr(server, "start", None)
+        serve_forever = getattr(server, "serve_forever", None)
+        if callable(serve_forever):
+            print(f"serving on http://{host}:{port} (Ctrl-C to stop)")
+            serve_forever()
+            return 0
+        if callable(start):
+            start()
+            print(f"serving on http://{host}:{port} (Ctrl-C to stop)")
+            try:
+                import threading
+
+                threading.Event().wait()
+            except KeyboardInterrupt:
+                stop = getattr(server, "stop", None)
+                if callable(stop):
+                    stop()
+            return 0
+    print(
+        "error: superposition.server exists but exposes no serve/run_server/"
+        "start_server/main function or CollapseServer/SuperpositionServer/"
+        "Server class this CLI knows how to start.",
+        file=sys.stderr,
+    )
+    return 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="superpose", usage=USAGE)
+    parser.add_argument("command", nargs="?", choices=("demo", "bench", "serve"))
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args(argv)
+    if args.command is None:
+        parser.print_usage(sys.stderr)
+        return 2
+    try:
+        if args.command == "demo":
+            return cmd_demo()
+        if args.command == "bench":
+            return cmd_bench()
+        return cmd_serve(args.host, args.port)
+    except KeyboardInterrupt:
+        return 0
+    except Exception as exc:  # runtime error, not a usage error
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
