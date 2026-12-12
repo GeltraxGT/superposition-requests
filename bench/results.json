@@ -1,6 +1,6 @@
 {
-  "engine": "simulator",
-  "engine_note": "superposition.collapse not importable on this branch; contract-faithful simulator in bench/benchmark.py used",
+  "engine": "real",
+  "engine_note": "superposition.collapse (slice A) answered the probe; real engine used",
   "seed": 20261212,
   "trials_per_config": 2000,
   "config": {
