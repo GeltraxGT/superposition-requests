@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superposition Requests — collapse demo</title>
+<meta name="description" content="One request carries several intents in superposition; the server prunes and collapses to the best satisfiable branch. In-browser simulation of the contract rules.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="superposition.css">
+</head>
+<body>
+<div id="loading" role="status" aria-live="polite">
+  <p class="loading-title">Preparing superposition…</p>
+  <p class="loading-sub">Loading the collapse simulation.</p>
+</div>
+
+<main id="app" hidden>
+  <header>
+    <h1>Superposition Requests</h1>
+    <p class="lede">
+      One request carries several possible intents — <em>branches</em> — at once.
+      The server evaluates them against current state and a work budget, prunes
+      the ones that cannot or should not win, <strong>collapses</strong> to the
+      single best satisfiable branch, executes only that one, and explains why.
+    </p>
+    <p class="honesty">
+      Honest label: this page is an <strong>in-browser simulation</strong> of the
+      rules in <code>CONTRACT.md</code> / <code>SPEC.md</code>. No server is
+      contacted. “Superposition” is a metaphor, not quantum computing — the
+      simulation is ordinary deterministic logic, exactly like the reference
+      engine.
+    </p>
+  </header>
+
+  <section aria-labelledby="controls-heading">
+    <h2 id="controls-heading">Request controls</h2>
+    <div class="controls">
+      <fieldset>
+        <legend>Scenario</legend>
+        <label for="scenario">Branch set</label>
+        <select id="scenario" name="scenario">
+          <option value="seats" selected>Seat classes (first / business / economy)</option>
+          <option value="compute">Compute tiers (GPU large / GPU small / CPU)</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Collapse policy</legend>
+        <label for="policy">Policy</label>
+        <select id="policy" name="policy">
+          <option value="priority" selected>priority — highest-priority satisfiable branch</option>
+          <option value="best_fit">best_fit — highest declared quality</option>
+          <option value="weighted">weighted — amplitude² × quality ÷ (1 + cost)</option>
+        </select>
+      </fieldset>
+
+      <fieldset id="availability-fieldset">
+        <legend>Availability (server state)</legend>
+        <div id="availability-controls"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Work budget</legend>
+        <label for="budget">Budget (work units): <output id="budget-output" for="budget">8</output></label>
+        <input type="range" id="budget" name="budget" min="1" max="14" step="0.5" value="8">
+        <p class="hint">Evaluating a branch costs 1.0; executing the collapsed branch costs its declared cost. Total spent never exceeds the budget.</p>
+      </fieldset>
+    </div>
+    <button type="button" id="collapse-button">Collapse request</button>
+    <p class="hint">Changing a control re-collapses instantly; the button replays the split → prune → collapse animation.</p>
+  </section>
+
+  <section aria-labelledby="stage-heading">
+    <h2 id="stage-heading">The request, in superposition</h2>
+    <p id="status-summary" role="status" aria-live="polite">Not collapsed yet.</p>
+    <div class="stage">
+      <div class="request-node" id="request-node">
+        <span class="request-node-title">One request</span>
+        <span class="request-node-sub" id="request-node-sub">3 branches</span>
+      </div>
+      <div class="branch-paths" id="branch-paths" aria-label="Branch paths"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="explanation-heading">
+    <h2 id="explanation-heading">Explanation</h2>
+    <ul id="explanation-list"></ul>
+  </section>
+
+  <section aria-labelledby="counters-heading">
+    <h2 id="counters-heading">Counters vs sequential fallback</h2>
+    <p>
+      Sequential fallback = the client tries branches one per round trip, in
+      priority order, until one is accepted. Each attempt costs 1.0 evaluation
+      work; the accepted branch also costs its declared execution cost.
+      Superposition counters come from the contract work accounting.
+    </p>
+    <table id="counters-table">
+      <caption>Superposition request compared with sequential fallback, same state and budget</caption>
+      <thead>
+        <tr><th scope="col">Metric</th><th scope="col">Superposition</th><th scope="col">Sequential fallback</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Round trips</th><td id="counter-super-round-trips">–</td><td id="counter-seq-round-trips">–</td></tr>
+        <tr><th scope="row">Server work (spent)</th><td id="counter-super-work">–</td><td id="counter-seq-work">–</td></tr>
+        <tr><th scope="row">Wasted work</th><td id="counter-super-wasted">–</td><td id="counter-seq-wasted">–</td></tr>
+        <tr><th scope="row">Outcome</th><td id="counter-super-outcome">–</td><td id="counter-seq-outcome">–</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">
+      The trade is explicit: superposition saves round trips and pays with
+      speculative server evaluation work (<em>wasted</em>). Under
+      <code>priority</code>, branches after the first satisfiable one are pruned
+      <code>lower_priority</code> without evaluation, so wasted work stays low;
+      <code>best_fit</code>/<code>weighted</code> evaluate more branches and prune
+      only <code>dominated</code> ones for free.
+    </p>
+  </section>
+
+  <footer>
+    <p>Reference semantics: <code>SPEC.md</code> in this repository. Deterministic — same request + same state → identical collapse. No randomness, no timestamps.</p>
+  </footer>
+</main>
+
+<script src="superposition.js"></script>
+</body>
+</html>
