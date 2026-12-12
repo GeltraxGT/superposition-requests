@@ -1,0 +1,586 @@
+{
+  "engine": "simulator",
+  "engine_note": "superposition.collapse not importable on this branch; contract-faithful simulator in bench/benchmark.py used",
+  "seed": 20261212,
+  "trials_per_config": 2000,
+  "config": {
+    "branch_counts": [
+      2,
+      4,
+      8
+    ],
+    "first_choice_availability": [
+      0.9,
+      0.5,
+      0.2
+    ],
+    "fallback_availability": 0.5,
+    "rtt_ms": [
+      5,
+      50,
+      150
+    ],
+    "work_ms_per_unit": 1.0,
+    "eval_cost": 1.0,
+    "execution_cost": 1.0,
+    "policy": "priority"
+  },
+  "results": [
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 1.0875,
+        "latency_ms": 7.481,
+        "server_work": 2.0435,
+        "wasted_work": 0.1315,
+        "success_rate": 0.956
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 7.0435,
+        "server_work": 2.0435,
+        "wasted_work": 0.1315,
+        "success_rate": 0.956
+      }
+    },
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 1.0875,
+        "latency_ms": 56.4185,
+        "server_work": 2.0435,
+        "wasted_work": 0.1315,
+        "success_rate": 0.956
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 52.0435,
+        "server_work": 2.0435,
+        "wasted_work": 0.1315,
+        "success_rate": 0.956
+      }
+    },
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 1.0875,
+        "latency_ms": 165.1685,
+        "server_work": 2.0435,
+        "wasted_work": 0.1315,
+        "success_rate": 0.956
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 152.0435,
+        "server_work": 2.0435,
+        "wasted_work": 0.1315,
+        "success_rate": 0.956
+      }
+    },
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 1.503,
+        "latency_ms": 9.76,
+        "server_work": 2.245,
+        "wasted_work": 0.761,
+        "success_rate": 0.742
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 7.245,
+        "server_work": 2.245,
+        "wasted_work": 0.761,
+        "success_rate": 0.742
+      }
+    },
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 1.503,
+        "latency_ms": 77.395,
+        "server_work": 2.245,
+        "wasted_work": 0.761,
+        "success_rate": 0.742
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 52.245,
+        "server_work": 2.245,
+        "wasted_work": 0.761,
+        "success_rate": 0.742
+      }
+    },
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 1.503,
+        "latency_ms": 227.695,
+        "server_work": 2.245,
+        "wasted_work": 0.761,
+        "success_rate": 0.742
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 152.245,
+        "server_work": 2.245,
+        "wasted_work": 0.761,
+        "success_rate": 0.742
+      }
+    },
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 1.814,
+        "latency_ms": 11.47,
+        "server_work": 2.4,
+        "wasted_work": 1.228,
+        "success_rate": 0.586
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 7.4,
+        "server_work": 2.4,
+        "wasted_work": 1.228,
+        "success_rate": 0.586
+      }
+    },
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 1.814,
+        "latency_ms": 93.1,
+        "server_work": 2.4,
+        "wasted_work": 1.228,
+        "success_rate": 0.586
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 52.4,
+        "server_work": 2.4,
+        "wasted_work": 1.228,
+        "success_rate": 0.586
+      }
+    },
+    {
+      "branch_count": 2,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 1.814,
+        "latency_ms": 274.5,
+        "server_work": 2.4,
+        "wasted_work": 1.228,
+        "success_rate": 0.586
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 152.4,
+        "server_work": 2.4,
+        "wasted_work": 1.228,
+        "success_rate": 0.586
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 1.207,
+        "latency_ms": 8.2245,
+        "server_work": 2.1895,
+        "wasted_work": 0.2245,
+        "success_rate": 0.9825
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 7.1895,
+        "server_work": 2.1895,
+        "wasted_work": 0.2245,
+        "success_rate": 0.9825
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 1.207,
+        "latency_ms": 62.5395,
+        "server_work": 2.1895,
+        "wasted_work": 0.2245,
+        "success_rate": 0.9825
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 52.1895,
+        "server_work": 2.1895,
+        "wasted_work": 0.2245,
+        "success_rate": 0.9825
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 1.207,
+        "latency_ms": 183.2395,
+        "server_work": 2.1895,
+        "wasted_work": 0.2245,
+        "success_rate": 0.9825
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 152.1895,
+        "server_work": 2.1895,
+        "wasted_work": 0.2245,
+        "success_rate": 0.9825
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 1.8675,
+        "latency_ms": 12.152,
+        "server_work": 2.8145,
+        "wasted_work": 0.9205,
+        "success_rate": 0.947
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 7.8145,
+        "server_work": 2.8145,
+        "wasted_work": 0.9205,
+        "success_rate": 0.947
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 1.8675,
+        "latency_ms": 96.1895,
+        "server_work": 2.8145,
+        "wasted_work": 0.9205,
+        "success_rate": 0.947
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 52.8145,
+        "server_work": 2.8145,
+        "wasted_work": 0.9205,
+        "success_rate": 0.947
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 1.8675,
+        "latency_ms": 282.9395,
+        "server_work": 2.8145,
+        "wasted_work": 0.9205,
+        "success_rate": 0.947
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 152.8145,
+        "server_work": 2.8145,
+        "wasted_work": 0.9205,
+        "success_rate": 0.947
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 2.4245,
+        "latency_ms": 15.451,
+        "server_work": 3.3285,
+        "wasted_work": 1.5205,
+        "success_rate": 0.904
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 8.3285,
+        "server_work": 3.3285,
+        "wasted_work": 1.5205,
+        "success_rate": 0.904
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 2.4245,
+        "latency_ms": 124.5535,
+        "server_work": 3.3285,
+        "wasted_work": 1.5205,
+        "success_rate": 0.904
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 53.3285,
+        "server_work": 3.3285,
+        "wasted_work": 1.5205,
+        "success_rate": 0.904
+      }
+    },
+    {
+      "branch_count": 4,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 2.4245,
+        "latency_ms": 367.0035,
+        "server_work": 3.3285,
+        "wasted_work": 1.5205,
+        "success_rate": 0.904
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 153.3285,
+        "server_work": 3.3285,
+        "wasted_work": 1.5205,
+        "success_rate": 0.904
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 1.1845,
+        "latency_ms": 8.106,
+        "server_work": 2.1835,
+        "wasted_work": 0.1855,
+        "success_rate": 0.999
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 7.1835,
+        "server_work": 2.1835,
+        "wasted_work": 0.1855,
+        "success_rate": 0.999
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 1.1845,
+        "latency_ms": 61.4085,
+        "server_work": 2.1835,
+        "wasted_work": 0.1855,
+        "success_rate": 0.999
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 52.1835,
+        "server_work": 2.1835,
+        "wasted_work": 0.1855,
+        "success_rate": 0.999
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.9,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 1.1845,
+        "latency_ms": 179.8585,
+        "server_work": 2.1835,
+        "wasted_work": 0.1855,
+        "success_rate": 0.999
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 152.1835,
+        "server_work": 2.1835,
+        "wasted_work": 0.1855,
+        "success_rate": 0.999
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 2.044,
+        "latency_ms": 13.2595,
+        "server_work": 3.0395,
+        "wasted_work": 1.0485,
+        "success_rate": 0.9955
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 8.0395,
+        "server_work": 3.0395,
+        "wasted_work": 1.0485,
+        "success_rate": 0.9955
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 2.044,
+        "latency_ms": 105.2395,
+        "server_work": 3.0395,
+        "wasted_work": 1.0485,
+        "success_rate": 0.9955
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 53.0395,
+        "server_work": 3.0395,
+        "wasted_work": 1.0485,
+        "success_rate": 0.9955
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 2.044,
+        "latency_ms": 309.6395,
+        "server_work": 3.0395,
+        "wasted_work": 1.0485,
+        "success_rate": 0.9955
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 153.0395,
+        "server_work": 3.0395,
+        "wasted_work": 1.0485,
+        "success_rate": 0.9955
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 5,
+      "sequential": {
+        "round_trips": 2.522,
+        "latency_ms": 16.128,
+        "server_work": 3.518,
+        "wasted_work": 1.526,
+        "success_rate": 0.996
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 8.518,
+        "server_work": 3.518,
+        "wasted_work": 1.526,
+        "success_rate": 0.996
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 2.522,
+        "latency_ms": 129.618,
+        "server_work": 3.518,
+        "wasted_work": 1.526,
+        "success_rate": 0.996
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 53.518,
+        "server_work": 3.518,
+        "wasted_work": 1.526,
+        "success_rate": 0.996
+      }
+    },
+    {
+      "branch_count": 8,
+      "first_choice_availability": 0.2,
+      "rtt_ms": 150,
+      "sequential": {
+        "round_trips": 2.522,
+        "latency_ms": 381.818,
+        "server_work": 3.518,
+        "wasted_work": 1.526,
+        "success_rate": 0.996
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 153.518,
+        "server_work": 3.518,
+        "wasted_work": 1.526,
+        "success_rate": 0.996
+      }
+    }
+  ],
+  "policy_comparison": [
+    {
+      "policy": "priority",
+      "branch_count": 8,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 2.0275,
+        "latency_ms": 104.3975,
+        "server_work": 3.0225,
+        "wasted_work": 1.0325,
+        "success_rate": 0.995
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 53.0225,
+        "server_work": 3.0225,
+        "wasted_work": 1.0325,
+        "success_rate": 0.995
+      }
+    },
+    {
+      "policy": "weighted",
+      "branch_count": 8,
+      "first_choice_availability": 0.5,
+      "rtt_ms": 50,
+      "sequential": {
+        "round_trips": 2.0275,
+        "latency_ms": 106.6453,
+        "server_work": 5.2702,
+        "wasted_work": 1.0325,
+        "success_rate": 0.995
+      },
+      "superposition": {
+        "round_trips": 1.0,
+        "latency_ms": 57.1366,
+        "server_work": 7.1366,
+        "wasted_work": 5.7335,
+        "success_rate": 0.995
+      }
+    }
+  ],
+  "honest_reading": "Superposition always costs 1 round trip; its latency win grows with RTT and with first-choice unavailability. Under priority policy, contract pruning evaluates exactly the branches a sequential client would attempt, so server and wasted work are at parity. Speculative waste appears under best_fit/weighted when a later branch can still outscore the incumbent (see policy_comparison): there the server evaluates branches a sequential client would never try, trading server work for round trips. When the first choice is usually available, sequential fallback wastes the least server work."
+}
